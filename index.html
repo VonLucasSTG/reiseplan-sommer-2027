@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sommer 2027 Cornwall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, praktisch, ein Reisebegleiter fürs Handschuhfach.
+   IDEA: britisches Autobahnschild: blaue Tafeln, weiße Schrift, gelbe Ladeblitze.
+   PICTURE: schematische Küstenkarte Rheinland bis Cornwall mit Route, Plätzen, Ladestopps.
+   COLOUR and TYPE: Motorway-Blau #1d4f91, Weiß, Signalgelb #ffcf2e; Barlow Condensed + Barlow.
+   LAYOUT: blaue Kopftafel mit Kennzahlen, Kartenband, Tagesliste mit hängenden Daten. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1624);--ink:light-dark(#13202f,#e8eef6);--mut:light-dark(#5b6878,#9fb0c4);--blue:#1d4f91;--blue2:light-dark(#e9f0f9,#13253c);--line:light-dark(#d9e1ea,#22344b);--y:#ffcf2e;--sea:light-dark(#d6e6f5,#10263f);--land:light-dark(#f4f6f8,#18283b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:32px;font-weight:600;margin-bottom:14px}
+h3{font-size:24px;font-weight:600}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff}
+.top p{margin:8px 0 0;opacity:.9;max-width:62ch}
+.sign{display:inline-flex;gap:6px;border:2px solid #fff;border-radius:8px;padding:4px;margin-top:22px;flex-wrap:wrap}
+.sign button{font:600 18px "Barlow Condensed",sans-serif;background:transparent;color:#fff;border:0;border-radius:5px;padding:10px 16px;min-height:44px;cursor:pointer}
+.sign button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.sign button:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.kpi{border-top:2px solid rgba(255,255,255,.5);padding-top:8px}
+.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;opacity:.85}
+.mapband{background:var(--blue2);padding-block:22px}
+.scroll{overflow-x:auto}
+.fig{position:relative;min-width:760px;aspect-ratio:4.4/1}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin-top:10px;align-items:center}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;padding:10px 16px;border-radius:6px;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.day{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.date b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.date span{color:var(--mut);font-size:15px}
+.kind{font-size:14px;color:var(--mut);margin-bottom:4px}
+.legs{list-style:none;padding:0;margin:14px 0;display:grid;gap:0}
+.legs li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:7px 0}
+.legs .km{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;text-align:right}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px Barlow;margin-top:2px}
+.ic.c{background:var(--y);color:#1b1b1b}.ic.s{background:var(--blue);color:#fff}.ic.t{background:#6b7a8c;color:#fff}.ic.h{background:var(--ink);color:var(--bg)}
+.opt{font-size:13px;color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.stay{background:var(--blue2);border-radius:10px;padding:18px 20px;margin-top:4px}
+.stay ul{margin:10px 0 12px;padding-left:20px}
+.stay li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.note{border-left:4px solid var(--y);padding:2px 0 2px 14px;margin:12px 0}
+.note b{display:block}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.day{grid-template-columns:minmax(0,1fr);gap:8px}.date b{display:inline;font-size:28px;margin-right:8px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+.tag{display:inline-block;font-size:12.5px;line-height:1.4;padding:1px 8px;border-radius:10px;background:var(--blue2);border:1px solid var(--line);margin:4px 6px 0 0;white-space:nowrap}
+.tag.ok{background:#1d4f91;color:#fff;border-color:#1d4f91}.tag.q{border-style:dashed}
+.bk{font-size:14.5px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.long{display:inline-block;margin-left:6px;font-size:13px;background:var(--y);color:#1b1b1b;padding:0 7px;border-radius:9px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Sommer 2027: Mit E-Auto, Wohnwagen und Hund nach Cornwall</h1>
+  <p>Camping-Roadtrip ab Rheinland mit dem smart #5 und dem Adria Aviva zu Plätzen des Caravan and Motorhome Club. Hin und zurück mit LeShuttle. Alle Club-Plätze sind gebucht. Stand: 6. Dezember 2026.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="mapband band" aria-label="Karte"><div class="wrap">
+  <div class="scroll"><div class="fig" id="fig"></div></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--blue)"></i>Übernachtung</span>
+    <span><i class="dot" style="background:var(--y);border:1px solid #9a7a00"></i>Lade- und Gassistopp</span>
+    <span><i class="dot" style="background:#6b7a8c"></i>Eurotunnel</span>
+    <span>Gestrichelt: Rückreise</span>
+    <span>Schematische Karte, die echte Strecke zeigt Google Maps.</span>
+  </div>
+  <div class="row"><a class="btn" id="allmaps" href="#">Gesamte Route in Google Maps</a></div>
+</div></section>
+
+<main class="band"><div class="wrap">
+  <h2>Tag für Tag</h2>
+  <p id="status" class="small"></p>
+  <p class="small">Kilometer und Fahrzeiten sind Schätzungen (Fahrzeit mit Gespann bei rund 80 km/h im Schnitt, ohne Pausen und Tunnel). An den Club-Plätzen wird für 5 GBP pro Tag geladen, jeder Fahrtag ab einem Platz startet also mit vollem Akku. Auch Gravelines hat Ladesäulen am Platz. Ladestopps liegen höchstens alle 2 bis 2,5 Stunden und passen damit auch als Gassirunde.</p>
+  <div id="days"></div>
+</div></main>
+
+<section class="band" style="background:var(--blue2)"><div class="wrap cols">
+  <div>
+    <h2>Laden mit Wohnwagen</h2>
+    <div class="note"><b>Durchfahrplätze zuerst</b>Mit <span class="tag ok">Durchfahrt</span> markierte Stopps haben laut Betreiber oder der Liste von caravanfriendlychargers.org.uk Ladeplätze, an denen das Gespann angekuppelt bleibt: Fastned Gentbrugge, InstaVolt Three Maids Hill (Winchester), Ionity Cobham und der eHGV-Bereich von GRIDSERVE an Moto Exeter.</div>
+    <div class="note"><b>Vorher prüfen</b>Bei <span class="tag q">Durchfahrt prüfen</span> ist das Layout nicht bestätigt, z. B. Fastned Het Goor und die ENGIE-Lader an den Eurotunnel-Terminals. Kurz in Google Maps (Satellit) nachsehen oder in der Fastned- bzw. ENGIE-App.</div>
+    <div class="note"><b>Eurotunnel</b>Calais und Folkestone haben je vier ENGIE-Lader mit 210 kW, bezahlbar per Ladekarte oder kontaktlos. Die ENGIE-Vianeo-App vorher einrichten.</div>
+    <div class="note"><b>Kabel</b>Ein eigenes Typ-2-Kabel mitnehmen, an AC-Säulen wird keins gestellt.</div>
+  </div>
+  <div>
+    <h2>Mit Hund</h2>
+    <div class="note"><b>Nach England</b>Mikrochip, gültige Tollwutimpfung und der EU-Heimtierausweis. Dazu eine Bandwurmbehandlung mit Praziquantel durch den Tierarzt, 24 bis 120 Stunden vor der Ankunft in England, mit Datum und Uhrzeit im Pass eingetragen. Bei Ankunft am 22.07. heißt das: Tierarzttermin zwischen 17.07. und 21.07.</div>
+    <div class="note"><b>Zurück in die EU</b>Laut LeShuttle gilt der EU-Heimtierausweis nur für Reisende mit Wohnsitz in der EU. Mit Wohnsitz in Deutschland reicht er also. Die aktuellen Regeln vor der Reise bei LeShuttle prüfen.</div>
+    <h2 style="margin-top:28px">Noch offen</h2>
+    <div class="note"><b>Zwischenstopp auf der Rückreise</b>Festgelegt: Camping des Dunes in Gravelines, direkt nach dem Shuttle. Hunde erlaubt, Ladesäulen am Platz. Noch nicht gebucht.</div>
+    <div class="note"><b>Erster Fahrtag</b>Rheinland bis Südengland sind rund 565 km plus Tunnel, also der längste Tag. Falls das zu viel ist, ginge auch hier eine Nacht in Belgien.</div>
+    <p class="small">Diese Seite wird bei jeder Planänderung neu veröffentlicht, der Link bleibt gleich.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  Quellen: Platzseiten des Caravan and Motorhome Club, LeShuttle (E-Autos, Haustiere), Fastned, caravanfriendlychargers.org.uk, Practical Caravan, ANWB Camping. Ladeinfrastruktur vor der Abfahrt in einer Lade-App prüfen.
+</div></footer>
+
+<script>
+{
+const S={
+ rat:{n:'Rheinland',q:'Düsseldorf',lat:51.297,lng:6.849,k:'h',lx:-10,ly:-12,a:'end'},
+ bri:{n:'Brighton Club Campsite',short:'Brighton',q:'Brighton Club Campsite, East Brighton Park, BN2 5TS',lat:50.8223,lng:-0.0974,k:'s',lx:0,ly:22,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/south-east-england/east-sussex/brighton-club-campsite/',
+  book:{tel:'01273 626546',info:'Check-in spätestens 20 Uhr, Besucherparken nur im East Brighton Park'},
+  tips:['Brighton Pier und die Volks Railway an der Strandpromenade','Royal Pavilion und die Gassen der Lanes mit kleinen Läden','Hunderunde direkt vom Platz hinauf auf den South Downs Way','Ausflug ins historische Lewes oder zu Arundel Castle']},
+ ald:{n:'Alderstead Heath Club Campsite',short:'Redhill',q:'Alderstead Heath Club Campsite, Dean Lane, Merstham, RH1 3AH',lat:51.2832,lng:-0.1389,k:'s',lx:0,ly:-12,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/south-east-england/surrey/alderstead-heath-caravan-club-site/',
+  tips:['North Downs Way und Pilgrims’ Way starten fast am Platz, ideal für die Hunderunde','Chartwell, das Landhaus von Winston Churchill (National Trust)','Denbies Wine Estate in Dorking mit Weinprobe','London ist ab Coulsdon South in rund 35 Minuten mit dem Zug erreichbar']},
+ hrl:{n:'Hurn Lane Club Campsite',short:'Burnham-on-Sea',q:'Hurn Lane Club Campsite, Berrow, Burnham-on-Sea, TA8 2QT',lat:51.2774,lng:-3.0069,k:'s',lx:0,ly:-12,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/southern-england/somerset/hurn-lane-club-campsite/',
+  book:{tel:'01278 751412',info:'Anfahrt nach Club-Beschreibung, nicht nach Navi (enge Straßen)'},
+  tips:['Hundeauslauf am Platz, Hunderunde direkt ab dem Platz','Berrow Beach in rund 15 Minuten zu Fuß, mit dem Wrack der SS Nornen von 1897','Promenade von Burnham-on-Sea','Cheddar Gorge mit Höhlen und Käserei','Brean Down mit Tropical Bird Gardens']},
+ god:{n:'Godrevy Park Club Campsite',short:'Godrevy',q:'Godrevy Park Club Campsite, Upton Towans, Hayle, TR27 5BL',lat:50.2137,lng:-5.39,k:'s',lx:0,ly:-12,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/devon-and-cornwall/cornwall/godrevy-park-club-campsite/',
+  book:{tel:'01736 753100',info:'Rasenstellplatz, Anfahrt nach Club-Beschreibung'},
+  tips:['Hinteres Tor führt direkt in die Dünen, Klippenweg zur St Ives Bay in 10 Minuten','Surfkurse am Gwithian Beach','St Michael’s Mount bei Marazion','Fischerdörfer Mousehole, Porthleven und Cadgwith','Radeln auf dem Engine House Trail (Route 3)']},
+ dor:{n:'Dornafield Dartmoor Club Campsite',short:'Dornafield',q:'Dornafield Dartmoor Club Campsite, Two Mile Oak, Newton Abbot, TQ12 6DD',lat:50.5021,lng:-3.6384,k:'s',lx:0,ly:22,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/devon-and-cornwall/devon/dornafield-club-campsite',
+  book:{tel:'01803 812732',info:'Anfahrt nach Club-Beschreibung, nicht nach Navi'},
+  tips:['Hundeauslauf am Platz','Dartmoor-Nationalpark in kurzer Fahrt erreichbar','Totnes am River Dart mit Bootsausflügen','South Devon Railway (Dampfbahn, Club-Rabatt)','Strände der Torbay an der English Riviera']},
+ sal:{n:'Salisbury Hillside Club Campsite',short:'Salisbury',q:'Salisbury Hillside Club Campsite, Andover Road, SP5 1BY',lat:51.1218,lng:-1.6347,k:'s',lx:0,ly:-12,a:'middle',
+  url:'https://www.caravanclub.co.uk/club-sites/england/southern-england/wiltshire/salisbury-hillside-caravan-club-site/',
+  book:{tel:'01980 862527',info:'Hartstandplatz'},
+  tips:['Stonehenge liegt ganz nah, mit Club-Rabatt','Salisbury mit Kathedrale per Park and Ride','New Forest mit den wilden Ponys','Army Flying Museum und Mottisfont (National Trust)']},
+ bru:{n:'Camping Memling, Brügge',short:'Brügge',q:'Camping Memling, Veltemweg 109, 8310 Brugge',lat:51.21,lng:3.26,k:'s',lx:0,ly:22,a:'middle',club:false,
+  url:'https://www.anwbcamping.nl/campings/camping-memling',
+  tips:['Hunde erlaubt (ca. 3 € pro Nacht), Ladesäule am Platz','Altstadt von Brügge rund 2,5 km entfernt, Bus 400 m vom Platz','Abendrunde an den Grachten und am Minnewater','Vorschlag, noch nicht gebucht']},
+ gra:{n:'Camping des Dunes, Gravelines',short:'Gravelines',q:'Camping des Dunes, Rue Victor Hugo, 59820 Gravelines',lat:51.008,lng:2.119,k:'s',lx:0,ly:22,a:'middle',club:false,
+  url:'https://www.dunkirk-tourism.com/touristic_sheet/camping-des-dunes-gravelines-en-2822205/',
+  tips:['Hunde ganzjährig erlaubt, Ladesäulen für E-Autos am Platz','Direkter Zugang durch die Dünen zum breiten Sandstrand von Petit-Fort-Philippe','Leuchtturm von Gravelines in 10 Minuten zu Fuß','Festungsstadt Gravelines mit Hafen und Stadtmauer, ca. 30 Minuten zu Fuß','Nur ca. 25 km vom Eurotunnel-Terminal Calais']},
+ udh:{n:'Recreatiepark Duinhoeve, Udenhout',short:'Udenhout',q:'Recreatiepark Duinhoeve, Oude Bosschebaan 4, Udenhout',lat:51.636,lng:5.118,k:'s',lx:0,ly:-12,a:'middle',club:false,
+  url:'https://www.anwbcamping.nl/campings/recreatiepark-duinhoeve',
+  tips:['Hunde erlaubt, Ladesäule am Platz','Durch den Wald direkt in die Sanddünen der Loonse en Drunense Duinen','Vorschlag, noch nicht gebucht']}
+};
+const C={
+ goor:{n:'Fastned Het Goor (A67, bei Bladel)',q:'Fastned Het Goor A67',lat:51.36,lng:5.25,k:'c',dt:'q'},
+ gent:{n:'Fastned Gentbrugge (E17)',q:'Fastned Gentbrugge',lat:51.04,lng:3.77,k:'c',dt:'ok',dog:'Picknickwiese, Spielplatz, Shop, Toiletten'},
+ cal:{n:'Eurotunnel Calais, ENGIE 210 kW',q:'Eurotunnel Le Shuttle Terminal Coquelles',lat:50.93,lng:1.81,k:'t',dt:'q',ch:true},
+ fol:{n:'Eurotunnel Folkestone, ENGIE 210 kW',q:'Eurotunnel Le Shuttle Folkestone Terminal',lat:51.095,lng:1.13,k:'t',dt:'q',ch:true},
+ folA:{n:'Ankunft Folkestone',q:'Eurotunnel Le Shuttle Folkestone Terminal',lat:51.095,lng:1.13,k:'t'},
+ calA:{n:'Ankunft Calais',q:'Eurotunnel Le Shuttle Terminal Coquelles',lat:50.93,lng:1.81,k:'t'},
+ win:{n:'InstaVolt Superhub Three Maids Hill, Winchester',q:'InstaVolt Three Maids Hill Winchester',lat:51.09,lng:-1.33,k:'c',dt:'ok',dog:'4 Durchfahrplätze mit 160 kW'},
+ exe:{n:'GRIDSERVE an Moto Exeter (M5 J30), eHGV-Bereich',q:'Moto Exeter services',lat:50.72,lng:-3.47,k:'c',dt:'ok'},
+ cob:{n:'Ionity Cobham (M25)',q:'Cobham services M25 Ionity',lat:51.31,lng:-0.42,k:'c',dt:'ok'}
+};
+const SH='Shuttle durch den Tunnel, ca. 35 Min.';
+const STOP='gra';
+const out=to=>[[C.goor,155,'Erste Pause nach ca. 2 Std.'],[C.gent,130],[C.cal,160,'Nachladen in der Wartezeit vor dem Zug',true],[C.folA,0,SH],[S[to],to==='bri'?120:95]];
+const home=[[C.cob,105],[C.fol,115,'Laden vor dem Zug'],[C.calA,0,SH],[S[STOP],{gra:25,bru:125,udh:265}[STOP]]];
+const fin={gra:[[C.gent,115,'Gassipause mit Picknickwiese'],[C.goor,130],[S.rat,155]],bru:[[C.goor,170],[S.rat,135]],udh:[[S.rat,150]]}[STOP];
+const common={god:[[S.dor,160]],dor:[[S.sal,195]],sal:home,[STOP]:fin};
+const tr1={rat:out('bri'),bri:[[C.win,105],[S.hrl,180]],hrl:[[C.exe,85,'Gassipause, kurz nachladen'],[S.god,165]]};
+const V={
+ 3:{label:'Variante 3',stays:[['bri',3],['hrl',1],['god',12],['dor',3],['sal',1],[STOP,1]],drives:{...tr1,...common}}
+};
+const START=new Date(2027,6,22);
+const wd=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const fmt=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const gm=(o,d,w)=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'');
+const BOLT='<svg width="12" height="14" viewBox="0 0 12 14"><path d="M7 0L1 8h4l-1 6 6-8H6z" fill="#1b1b1b"/></svg>';
+const ICON={c:BOLT,t:'T',s:'P',h:'H'};
+const hrs=km=>{const h=Math.round(km/80*2)/2;return String(h).replace('.',',')};
+const isCharge=l=>(l[0].k==='c'||l[0].ch)&&!l[3];
+
+function plan(v){
+ const p=V[v];let d=START,from='rat';const items=[];
+ for(const [id,n] of p.stays){items.push({type:'drive',date:d,from,to:id,legs:p.drives[from],ret:from==='sal'});items.push({type:'stay',date:d,id,n,end:add(d,n)});d=add(d,n);from=id}
+ items.push({type:'drive',date:d,from,to:'rat',legs:p.drives[from],ret:true});
+ return items;
+}
+function legHtml(l){
+ const [pt,km,txt,opt]=l;const k=pt.k;let tags='';
+ if(pt.dt==='ok')tags+='<span class="tag ok">Durchfahrt</span>';
+ if(pt.dt==='q')tags+='<span class="tag q">Durchfahrt prüfen</span>';
+ if(pt.dog)tags+=`<span class="tag">${pt.dog}</span>`;
+ if(opt)tags+='<span class="tag">optional</span>';
+ return `<li><span class="ic ${k}" aria-hidden="true">${ICON[k]}</span><span>${pt.n}${txt?`<br><span class="opt">${txt}</span>`:''}${tags?'<br>'+tags:''}</span><span class="km">${km?'ca. '+km+' km':''}</span></li>`;
+}
+function render(v){
+ const items=plan(v);let km=0,charges=0,nights=0,drives=0,maxd=0;
+ const html=items.map(it=>{
+  if(it.type==='stay'){const s=S[it.id];nights+=it.n;
+   return `<div class="day"><div class="date"><b>${fmt(it.date)}–${fmt(it.end)}</b><span>${it.n} ${it.n>1?'Nächte':'Nacht'}</span></div><div><div class="kind">${s.club===false?'Zwischenstopp':'Club-Platz'}</div><h3>${s.n}</h3><div class="stay">${s.book?`<div class="bk"><span class="tag ok">Gebucht</span> Ankunft ab 13 Uhr · Tel. ${s.book.tel}<br><span class="opt">${s.book.info}</span></div>`:''}<b>Umfeldtipps</b><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn alt" href="${s.url}">${s.club===false?'Platzinfo':'Platzseite beim Club'}</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Platz in Google Maps</a></div></div></div></div>`}
+  drives++;const f=S[it.from],t=S[it.to];
+  const dk=it.legs.reduce((a,l)=>a+l[1],0);km+=dk;maxd=Math.max(maxd,dk);
+  charges+=it.legs.filter(isCharge).length;
+  const way=it.legs.slice(0,-1).map(l=>l[0].q);
+  const kind=it.to==='rat'?'Heimfahrt':it.ret?'Rückreise, Tag 1':'Fahrtag';
+  return `<div class="day"><div class="date"><b>${fmt(it.date)}</b><span>${wd[it.date.getDay()]}, ca. ${dk} km</span></div><div><div class="kind">${kind} · ca. ${hrs(dk)} Std. reine Fahrzeit${dk>450?'<span class="long">langer Tag</span>':''}</div><h3>${f.short||f.n} → ${t.short||t.n}</h3><ul class="legs"><li><span class="ic ${f.k}" aria-hidden="true">${ICON[f.k]}</span><span>Start: ${f.n}${f.k==='s'&&f.club!==false?'<br><span class="opt">Am Platz vollgeladen</span>':''}</span><span></span></li>${it.legs.map(legHtml).join('')}</ul><a class="btn" href="${gm(f.q,t.q,way)}">Etappe in Google Maps</a></div></div>`;
+ }).join('');
+ document.getElementById('days').innerHTML=html;
+ document.getElementById('kpis').innerHTML=[[nights,'Nächte'],['ca. '+km.toLocaleString('de-DE'),'km Fahrstrecke'],[drives,'Fahrtage'],[charges,'Lade- und Gassistopps']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ const ids=V[v].stays.map(s=>s[0]);
+ document.getElementById('allmaps').href=gm('Düsseldorf','Düsseldorf',ids.map(i=>S[i].q));
+ drawMap(v,items);
+ document.getElementById('status').textContent='Feste Route, bestätigt am 6.12.2026.';
+}
+const coast={
+ eng:[[-5.71,50.06],[-5.55,50.2],[-5.4,50.25],[-5.08,50.42],[-4.94,50.55],[-4.55,50.9],[-4.53,51.02],[-4.2,51.06],[-4.12,51.21],[-3.47,51.21],[-3.1,51.22],[-2.98,51.36],[-2.7,51.5],[-2.6,51.75],[0.7,51.75],[0.7,51.53],[0.95,51.45],[1.45,51.37],[1.32,51.12],[1.18,51.08],[0.98,50.91],[0.24,50.73],[-0.14,50.81],[-0.79,50.73],[-1.1,50.78],[-1.4,50.86],[-1.95,50.69],[-2.45,50.52],[-2.93,50.72],[-3.4,50.62],[-3.52,50.47],[-3.64,50.22],[-4.14,50.36],[-4.7,50.32],[-5.07,50.14],[-5.2,49.96],[-5.71,50.06]],
+ con:[[1.85,50.96],[1.58,50.87],[1.6,50.73],[1.55,49.85],[7.6,49.85],[7.6,51.75],[3.9,51.75],[3.7,51.6],[3.57,51.44],[3.3,51.36],[2.92,51.23],[2.37,51.05],[1.85,50.96]]
+};
+function drawMap(v,items){
+ const fig=document.getElementById('fig');const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ const x0=-5.9,x1=7.4,y0=49.95,y1=51.72,cx=Math.cos(51*Math.PI/180);
+ const sc=Math.min(W/((x1-x0)*cx),H/(y1-y0));const ox=(W-(x1-x0)*cx*sc)/2,oy=(H-(y1-y0)*sc)/2;
+ const X=l=>ox+(l-x0)*cx*sc,Y=l=>oy+(y1-l)*sc;
+ const poly=pts=>pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+ const fw=[],bk=[];
+ for(const it of items){if(it.type!=='drive')continue;const f=S[it.from];const arr=it.ret?bk:fw;if(!arr.length)arr.push(f);for(const l of it.legs)arr.push(l[0])}
+ const used=new Set([...fw,...bk]);
+ let s=`<rect width="${W}" height="${H}" fill="var(--sea)"/><polygon points="${poly(coast.eng)}" fill="var(--land)" stroke="var(--line)"/><polygon points="${poly(coast.con)}" fill="var(--land)" stroke="var(--line)"/>`;
+ s+=`<text x="${X(-1.2)}" y="${Y(50.25)}" fill="var(--mut)" font-size="13" font-style="italic" text-anchor="middle">Ärmelkanal</text>`;
+ s+=`<polyline points="${poly(bk.map(p=>[p.lng,p.lat]))}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>`;
+ s+=`<polyline class="route" points="${poly(fw.map(p=>[p.lng,p.lat]))}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+ for(const p of used){const x=X(p.lng),y=Y(p.lat);
+  if(p.k==='c')s+=`<g><title>${p.n}</title><circle cx="${x}" cy="${y}" r="7" fill="#ffcf2e" stroke="#9a7a00"/><path d="M${x+1},${y-5} l-4,6 h3 l-1,5 l4,-6 h-3z" fill="#1b1b1b"/></g>`;
+  else if(p.k==='t')s+=`<g><title>${p.n}</title><rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" fill="#6b7a8c"/></g>`;
+  else{s+=`<circle cx="${x}" cy="${y}" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/>`;
+   s+=`<text x="${x+(p.lx||0)}" y="${y+(p.ly||0)}" text-anchor="${p.a||'middle'}" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4">${p.short||p.n}</text>`}}
+ fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematische Karte der Route ${V[v].label}">${s}</svg>`;
+}
+let cur='3';
+const ro=new ResizeObserver(()=>drawMap(cur,plan(cur)));ro.observe(document.getElementById('fig'));
+render(cur);
+}
+</script>
+</body>
+</html>
