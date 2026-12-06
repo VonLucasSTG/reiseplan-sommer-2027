@@ -100,6 +100,7 @@ footer{color:var(--mut);font-size:14px}
     <div class="note"><b>Durchfahrplätze zuerst</b>Mit <span class="tag ok">Durchfahrt</span> markierte Stopps haben laut Betreiber oder der Liste von caravanfriendlychargers.org.uk Ladeplätze, an denen das Gespann angekuppelt bleibt: Fastned Gentbrugge, InstaVolt Three Maids Hill (Winchester), Ionity Cobham und der eHGV-Bereich von GRIDSERVE an Moto Exeter.</div>
     <div class="note"><b>Vorher prüfen</b>Bei <span class="tag q">Durchfahrt prüfen</span> ist das Layout nicht bestätigt, z. B. Fastned Het Goor und die ENGIE-Lader an den Eurotunnel-Terminals. Kurz in Google Maps (Satellit) nachsehen oder in der Fastned- bzw. ENGIE-App.</div>
     <div class="note"><b>Eurotunnel</b>Calais und Folkestone haben je vier ENGIE-Lader mit 210 kW, bezahlbar per Ladekarte oder kontaktlos. Die ENGIE-Vianeo-App vorher einrichten.</div>
+    <div class="note"><b>LeShuttle-Buchung</b>Als Auto mit Wohnwagen buchen (über 1,85 m, fährt im einstöckigen Waggon). Hund kostet £24 pro Strecke. Gasflaschen während der Fahrt zu, höchstens 80 % voll. Check-in mindestens 1 Stunde vorher, mit Hund 90 Minuten. Bis 4 Züge pro Stunde, Fahrzeit 35 Minuten.</div>
     <div class="note"><b>Kabel</b>Ein eigenes Typ-2-Kabel mitnehmen, an AC-Säulen wird keins gestellt.</div>
   </div>
   <div>
@@ -167,8 +168,8 @@ const C={
 };
 const SH='Shuttle durch den Tunnel, ca. 35 Min.';
 const STOP='gra';
-const out=to=>[[C.goor,155,'Erste Pause nach ca. 2 Std.'],[C.gent,130],[C.cal,160,'Nachladen in der Wartezeit vor dem Zug',true],[C.folA,0,SH],[S[to],to==='bri'?120:95]];
-const home=[[C.cob,105],[C.fol,115,'Laden vor dem Zug'],[C.calA,0,SH],[S[STOP],{gra:25,bru:125,udh:265}[STOP]]];
+const out=to=>[[C.goor,155,'Erste Pause nach ca. 2 Std.'],[C.gent,130],[C.cal,160,'Vorschlag Zug: ca. 14:20 Uhr (französische Zeit), Ankunft Folkestone ca. 13:55 Uhr. Spätestens 90 Min. vorher da sein (Pet Reception), Laden in der Wartezeit. Abfahrt Rheinland gegen 06:30 Uhr.',true],[C.folA,0,SH],[S[to],to==='bri'?120:95]];
+const home=[[C.cob,105],[C.fol,115,'Vorschlag Zug: ca. 13:50 Uhr (britische Zeit), Ankunft Calais ca. 15:25 Uhr. Spätestens 90 Min. vorher da sein (Pet Reception), Laden in der Wartezeit. Abfahrt Salisbury gegen 09:00 Uhr.'],[C.calA,0,SH],[S[STOP],{gra:25,bru:125,udh:265}[STOP]]];
 const fin={gra:[[C.gent,115,'Gassipause mit Picknickwiese'],[C.goor,130],[S.rat,155]],bru:[[C.goor,170],[S.rat,135]],udh:[[S.rat,150]]}[STOP];
 const common={god:[[S.dor,160]],dor:[[S.sal,195]],sal:home,[STOP]:fin};
 const tr1={rat:out('bri'),bri:[[C.win,105],[S.hrl,180]],hrl:[[C.exe,85,'Gassipause, kurz nachladen'],[S.god,165]]};
