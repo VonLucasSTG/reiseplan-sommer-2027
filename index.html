@@ -71,7 +71,7 @@ footer{color:var(--mut);font-size:14px}
 <body>
 <header class="band top"><div class="wrap">
   <h1>Sommer 2027: Mit E-Auto, Wohnwagen und Hund nach Cornwall</h1>
-  <p>Camping-Roadtrip ab Rheinland mit dem smart #5 und dem Adria Aviva zu Plätzen des Caravan and Motorhome Club. Hin und zurück mit LeShuttle. Alle Club-Plätze sind gebucht. Stand: 6. Dezember 2026.</p>
+  <p>Camping-Roadtrip ab Rheinland mit dem smart #5 und dem Adria Aviva zu Plätzen des Caravan and Motorhome Club. Hin und zurück mit LeShuttle. Alle Übernachtungen sind gebucht. Stand: 6. Dezember 2026.</p>
   <div class="kpis" id="kpis"></div>
 </div></header>
 
@@ -108,7 +108,7 @@ footer{color:var(--mut);font-size:14px}
     <div class="note"><b>Nach England</b>Mikrochip, gültige Tollwutimpfung und der EU-Heimtierausweis. Dazu eine Bandwurmbehandlung mit Praziquantel durch den Tierarzt, 24 bis 120 Stunden vor der Ankunft in England, mit Datum und Uhrzeit im Pass eingetragen. Bei Ankunft am 22.07. heißt das: Tierarzttermin zwischen 17.07. und 21.07.</div>
     <div class="note"><b>Zurück in die EU</b>Laut LeShuttle gilt der EU-Heimtierausweis nur für Reisende mit Wohnsitz in der EU. Mit Wohnsitz in Deutschland reicht er also. Die aktuellen Regeln vor der Reise bei LeShuttle prüfen.</div>
     <h2 style="margin-top:28px">Noch offen</h2>
-    <div class="note"><b>Zwischenstopp auf der Rückreise</b>Festgelegt: Camping des Dunes in Gravelines, direkt nach dem Shuttle. Hunde erlaubt, Ladesäulen am Platz. Noch nicht gebucht.</div>
+    <div class="note"><b>LeShuttle</b>Die Züge sind noch nicht gebucht. Vorschläge stehen bei den beiden Fahrtagen mit Tunnel.</div>
     <div class="note"><b>Erster Fahrtag</b>Rheinland bis Südengland sind rund 565 km plus Tunnel, also der längste Tag. Falls das zu viel ist, ginge auch hier eine Nacht in Belgien.</div>
     <p class="small">Diese Seite wird bei jeder Planänderung neu veröffentlicht, der Link bleibt gleich.</p>
   </div>
@@ -150,6 +150,7 @@ const S={
   tips:['Hunde erlaubt (ca. 3 € pro Nacht), Ladesäule am Platz','Altstadt von Brügge rund 2,5 km entfernt, Bus 400 m vom Platz','Abendrunde an den Grachten und am Minnewater','Vorschlag, noch nicht gebucht']},
  gra:{n:'Camping des Dunes, Gravelines',short:'Gravelines',q:'Camping des Dunes, Rue Victor Hugo, 59820 Gravelines',lat:51.008,lng:2.119,k:'s',lx:0,ly:22,a:'middle',club:false,
   url:'https://www.dunkirk-tourism.com/touristic_sheet/camping-des-dunes-gravelines-en-2822205/',
+  book:{arr:'14 Uhr, Abreise bis 12 Uhr',tel:'+33 3 28 23 09 80',info:'Stellplatz mit Strom 10 A, Hund angemeldet. Mietvertrag unterschrieben zurückschicken. 10 € Kaution pro Duschkarte, am besten bar.'},
   tips:['Hunde ganzjährig erlaubt, Ladesäulen für E-Autos am Platz','Direkter Zugang durch die Dünen zum breiten Sandstrand von Petit-Fort-Philippe','Leuchtturm von Gravelines in 10 Minuten zu Fuß','Festungsstadt Gravelines mit Hafen und Stadtmauer, ca. 30 Minuten zu Fuß','Nur ca. 25 km vom Eurotunnel-Terminal Calais']},
  udh:{n:'Recreatiepark Duinhoeve, Udenhout',short:'Udenhout',q:'Recreatiepark Duinhoeve, Oude Bosschebaan 4, Udenhout',lat:51.636,lng:5.118,k:'s',lx:0,ly:-12,a:'middle',club:false,
   url:'https://www.anwbcamping.nl/campings/recreatiepark-duinhoeve',
@@ -169,7 +170,7 @@ const C={
 const SH='Shuttle durch den Tunnel, ca. 35 Min.';
 const STOP='gra';
 const out=to=>[[C.goor,155,'Erste Pause nach ca. 2 Std.'],[C.gent,130],[C.cal,160,'Vorschlag Zug: ca. 14:20 Uhr (französische Zeit), Ankunft Folkestone ca. 13:55 Uhr. Spätestens 90 Min. vorher da sein (Pet Reception), Laden in der Wartezeit. Abfahrt Rheinland gegen 06:30 Uhr.',true],[C.folA,0,SH],[S[to],to==='bri'?120:95]];
-const home=[[C.cob,105],[C.fol,115,'Vorschlag Zug: ca. 13:50 Uhr (britische Zeit), Ankunft Calais ca. 15:25 Uhr. Spätestens 90 Min. vorher da sein (Pet Reception), Laden in der Wartezeit. Abfahrt Salisbury gegen 09:00 Uhr.'],[C.calA,0,SH],[S[STOP],{gra:25,bru:125,udh:265}[STOP]]];
+const home=[[C.cob,105],[C.fol,115,'Vorschlag Zug: ca. 13:50 Uhr (britische Zeit), Ankunft Calais ca. 15:25 Uhr, Gravelines ab 14 Uhr möglich. Spätestens 90 Min. vorher da sein (Pet Reception), Laden in der Wartezeit. Abfahrt Salisbury gegen 09:00 Uhr.'],[C.calA,0,SH],[S[STOP],{gra:25,bru:125,udh:265}[STOP]]];
 const fin={gra:[[C.gent,115,'Gassipause mit Picknickwiese'],[C.goor,130],[S.rat,155]],bru:[[C.goor,170],[S.rat,135]],udh:[[S.rat,150]]}[STOP];
 const common={god:[[S.dor,160]],dor:[[S.sal,195]],sal:home,[STOP]:fin};
 const tr1={rat:out('bri'),bri:[[C.win,105],[S.hrl,180]],hrl:[[C.exe,85,'Gassipause, kurz nachladen'],[S.god,165]]};
@@ -204,7 +205,7 @@ function render(v){
  const items=plan(v);let km=0,charges=0,nights=0,drives=0,maxd=0;
  const html=items.map(it=>{
   if(it.type==='stay'){const s=S[it.id];nights+=it.n;
-   return `<div class="day"><div class="date"><b>${fmt(it.date)}–${fmt(it.end)}</b><span>${it.n} ${it.n>1?'Nächte':'Nacht'}</span></div><div><div class="kind">${s.club===false?'Zwischenstopp':'Club-Platz'}</div><h3>${s.n}</h3><div class="stay">${s.book?`<div class="bk"><span class="tag ok">Gebucht</span> Ankunft ab 13 Uhr · Tel. ${s.book.tel}<br><span class="opt">${s.book.info}</span></div>`:''}<b>Umfeldtipps</b><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn alt" href="${s.url}">${s.club===false?'Platzinfo':'Platzseite beim Club'}</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Platz in Google Maps</a></div></div></div></div>`}
+   return `<div class="day"><div class="date"><b>${fmt(it.date)}–${fmt(it.end)}</b><span>${it.n} ${it.n>1?'Nächte':'Nacht'}</span></div><div><div class="kind">${s.club===false?'Zwischenstopp':'Club-Platz'}</div><h3>${s.n}</h3><div class="stay">${s.book?`<div class="bk"><span class="tag ok">Gebucht</span> ${s.book.ref?`Ref. ${s.book.ref} · ${s.book.price} · `:''}${s.book.free?`kostenlos änderbar bis ${s.book.free} · `:''}Ankunft ab ${s.book.arr||'13 Uhr'} · Tel. ${s.book.tel}<br><span class="opt">${s.book.info}</span></div>`:''}<b>Umfeldtipps</b><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn alt" href="${s.url}">${s.club===false?'Platzinfo':'Platzseite beim Club'}</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Platz in Google Maps</a></div></div></div></div>`}
   drives++;const f=S[it.from],t=S[it.to];
   const dk=it.legs.reduce((a,l)=>a+l[1],0);km+=dk;maxd=Math.max(maxd,dk);
   charges+=it.legs.filter(isCharge).length;
